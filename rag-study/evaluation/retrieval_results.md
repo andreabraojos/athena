@@ -95,3 +95,41 @@ seis en total. No se cambió el código del buscador ni las referencias.
 Esta actualización no es una nueva medición de Q01–Q05 ni modifica las
 tablas anteriores. El evaluador reproducible de esas preguntas sigue
 pendiente. El comando para ejecutar las pruebas está en `../README.md`.
+
+## Avance del evaluador — 6 de noviembre de 2026
+
+Se guardaron las funciones `get_result_ids`, `compare_references` y
+`compare_top_three` en `../evaluate_retrieval.py`. Se comprobaron durante
+la sesión la extracción de identificadores, las referencias encontradas
+y faltantes, los casos vacíos y el límite de tres resultados: una referencia
+cuarta no se cuenta como encontrada. Una comprobación puntual con la
+pregunta y referencia existentes de Q01 devolvió su referencia en `found`.
+
+Al cerrar el bloque del 6 de noviembre, estas funciones no leían el dataset
+ni ejecutaban automáticamente Q01–Q05. Todavía no tenían pruebas
+persistentes; las seis pruebas guardadas de fragmentación y búsqueda
+pasaban, pero no las cubrían.
+Las listas vacías al comparar Q05 no se interpretan como éxito ni abstención.
+El tratamiento separado de Q05 en un informe ejecutable sigue pendiente.
+
+No se modificaron búsqueda, corpus, preguntas ni referencias. No se
+recalcularon las tablas anteriores ni se evaluaron respuestas generadas.
+El próximo paso está anotado en `../README.md`: pruebas de las nuevas
+funciones, lectura de los casos existentes y conexión del informe.
+
+## Pruebas persistentes del evaluador — 7 de noviembre de 2026
+
+Se guardaron tres pruebas en `../test_evaluate_retrieval.py`: conservación
+del orden al extraer identificadores, separación de referencias encontradas
+y faltantes, e inclusión de la tercera referencia y exclusión de la cuarta.
+Pasan junto con las seis pruebas anteriores: nueve en total.
+
+Las pruebas usan datos ficticios. No se modificaron funciones, corpus,
+preguntas ni referencias, y no se recalcularon las tablas de recuperación.
+El comando reproducible de pruebas está documentado en `../README.md`.
+No es un comando de evaluación completa de las cinco preguntas.
+
+El lector del dataset y el informe ejecutable siguen pendientes. Q05 no
+tiene todavía un tratamiento en un informe ejecutable, ni se afirma
+abstención. El siguiente bloque comenzará la lectura de los casos existentes,
+sin cambiar preguntas o referencias para mejorar los resultados.

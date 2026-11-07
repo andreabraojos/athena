@@ -147,3 +147,41 @@ Resultado comprobado el 2 de noviembre: seis pruebas pasan, tres de fragmentaci�
 Como comprobación adicional durante la sesión, se simularon en memoria versiones que dejan signos pegados, comparan palabras solo en la misma posición o no ordenan los resultados. Las pruebas correspondientes detectaron esos fallos, sin modificar el código del buscador.
 
 Estas tres pruebas no cubren todos los casos límite ni miden la calidad de la recuperación de las cinco preguntas. El siguiente bloque es guardar un evaluador reproducible, sin cambiar todavía la búsqueda ni sus referencias.
+
+## Primeras piezas del evaluador — 6 de noviembre de 2026
+
+`evaluate_retrieval.py` contiene tres funciones escritas y revisadas paso a paso:
+
+- `get_result_ids(results)` extrae los identificadores de una lista de resultados y conserva su orden.
+- `compare_references(reference_ids, retrieved_ids)` devuelve un diccionario con las listas `found` y `missing`, recorriendo las referencias seleccionadas.
+- `compare_top_three(reference_ids, ranked_results)` toma únicamente `ranked_results[:3]`, extrae sus identificadores y devuelve la comparación. Recibe resultados ya ordenados; no ejecuta ni modifica la búsqueda.
+
+Se comprobó durante la sesión que una referencia situada tercera se incluye y una cuarta queda en `missing`, aunque el buscador también la haya devuelto. También se comprobaron listas vacías y la composición con la consulta y referencia existentes de Q01. En esta última comprobación puntual apareció `stacks_queues.md::0` en `found`.
+
+Si no hay referencias, las funciones devuelven `found: []` y `missing: []`. Eso no clasifica Q05 como un éxito ni demuestra abstención. El informe futuro debe tratar ese caso aparte, mostrando que no tiene referencias relevantes, sin calcular `0/0`.
+
+Este archivo sigue siendo un módulo de funciones: no tiene lector de `evaluation/questions.md`, bucle de Q01–Q05, informe por pregunta ni punto de entrada. Ejecutarlo directamente todavía no produce una evaluación completa. Las comprobaciones descritas del 6 de noviembre se realizaron durante la sesión; en esa fecha aún no había pruebas persistentes de estas funciones. Las primeras pruebas guardadas se añadieron el 7 de noviembre, como se describe en el siguiente apartado.
+
+No se cambiaron el buscador, el corpus, las preguntas ni las referencias, y no se recalcularon las tablas de las tres variantes. La comprobación puntual de Q01 no es una nueva evaluación completa.
+
+Al cerrar la sesión del 6 de noviembre se dejó pendiente guardar pruebas de estas funciones y comenzar un lector de los casos existentes de `evaluation/questions.md`, sin modificar sus preguntas ni referencias. Después se conectarán la búsqueda y la comparación para imprimir los tres primeros resultados, las referencias encontradas y las faltantes, con una salida separada para Q05. Todavía no existe un comando para ejecutar de extremo a extremo esa evaluación.
+
+## Pruebas de las piezas del evaluador — 7 de noviembre de 2026
+
+`test_evaluate_retrieval.py` contiene tres pruebas persistentes:
+
+- `get_result_ids` conserva el orden recibido, aunque el segundo resultado tenga mayor puntuación. Esta función extrae identificadores; no ordena.
+- `compare_references` separa las referencias seleccionadas encontradas y faltantes. Un identificador recuperado que no está entre las referencias no se añade a ninguna de las dos listas; eso no implica que el fragmento sea inútil.
+- `compare_top_three` encuentra una referencia situada tercera y deja otra situada cuarta en `missing`. La prueba protege ambos lados del límite: no tomar solo dos resultados ni incluir cuatro.
+
+Resultado comprobado el 7 de noviembre: nueve pruebas pasan, tres de fragmentación, tres del buscador y tres de las piezas del evaluador. Se ejecutaron con el mismo comando, desde la carpeta del proyecto Athena:
+
+```powershell
+python -X utf8 -B -m unittest discover -s rag-study -p "test_*.py" -v
+```
+
+Durante la sesión también se simularon en memoria una ordenación indebida dentro de `get_result_ids` y dos variantes incorrectas del límite de resultados. Las pruebas correspondientes detectaron esos fallos, sin modificar las funciones.
+
+Son pruebas básicas con datos ficticios; todavía no cubren de forma persistente todos los casos vacíos ni el informe de Q05. No representan una nueva evaluación de recuperación de Q01–Q05 ni de respuestas generadas. No se cambiaron las funciones del buscador, las del evaluador, el corpus, las preguntas ni las referencias durante este bloque.
+
+Próximo paso: empezar a leer los casos de `evaluation/questions.md` conservando exactamente sus preguntas y referencias. Después se conectarán con la búsqueda y la comparación. El caso sin referencias deberá mostrarse aparte, sin `0/0` ni éxito automático. El evaluador de extremo a extremo sigue pendiente; no se ha comenzado el lector en este bloque.
