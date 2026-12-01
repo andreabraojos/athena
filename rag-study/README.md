@@ -6,6 +6,8 @@ El corpus inicial contiene cinco apuntes Markdown y la ingesta mínima está imp
 
 Las cinco preguntas y sus respuestas esperadas están en `evaluation/questions.md`. Q01–Q04 tienen evidencia documental revisada; Q05 está fuera de alcance.
 
+El lector `load_cases` de `dataset.py` ya carga los cinco casos del formato actual con sus identificadores, preguntas y referencias. La lectura se verificó contra la fuente el 1 de diciembre de 2026; sus pruebas persistentes son el siguiente objetivo. El ejecutor completo de evaluación sigue pendiente.
+
 La primera fragmentación por secciones está implementada en `chunking.py`. La búsqueda por coincidencia de palabras está implementada en `retrieval.py`. Todavía no hay embeddings ni generación de respuestas, y este módulo no está integrado con Athena.
 
 Se han comparado tres preparaciones de palabras sobre las cinco preguntas. Los resultados y sus límites están en [el informe de recuperación](evaluation/retrieval_results.md). Es una evaluación inicial de búsqueda, no de respuestas generadas ni de un sistema RAG completo.
@@ -185,3 +187,21 @@ Durante la sesión también se simularon en memoria una ordenación indebida den
 Son pruebas básicas con datos ficticios; todavía no cubren de forma persistente todos los casos vacíos ni el informe de Q05. No representan una nueva evaluación de recuperación de Q01–Q05 ni de respuestas generadas. No se cambiaron las funciones del buscador, las del evaluador, el corpus, las preguntas ni las referencias durante este bloque.
 
 Próximo paso: empezar a leer los casos de `evaluation/questions.md` conservando exactamente sus preguntas y referencias. Después se conectarán con la búsqueda y la comparación. El caso sin referencias deberá mostrarse aparte, sin `0/0` ni éxito automático. El evaluador de extremo a extremo sigue pendiente; no se ha comenzado el lector en este bloque.
+
+## Lectura del dataset verificada el 1 de diciembre de 2026
+
+`load_cases(path)` en `dataset.py` devuelve una lista de cinco diccionarios, en orden Q01–Q05. Cada uno tiene `case_id`, `question` y `reference_ids`. Reutiliza `load_document` para leer UTF-8 y `chunk_document` para separar las secciones; conserva los títulos que empiezan por `Q` y llama a `parse_case` para obtener los tres campos. No modifica esas funciones ni carga el dataset como documento del corpus.
+
+Se cotejaron los tres campos de cada caso con `evaluation/questions.md`. Q03 conserva su pregunta completa, uniendo las dos líneas con un espacio, y sus tres referencias. Q05 conserva su pregunta y devuelve `reference_ids: []` porque el archivo declara explícitamente `Fragmentos de referencia: ninguno.`. Un campo de referencias ausente o una lista vacía sin esa declaración provoca un `ValueError`.
+
+El corpus de búsqueda sigue conteniendo solo los cinco apuntes y sus 23 fragmentos. Las preguntas y referencias originales permanecen sin cambios. Leer Q05 con una lista vacía no demuestra abstención ni constituye un resultado de evaluación.
+
+Para inspeccionar la carga, desde la carpeta `rag-study`, con el entorno del proyecto activado:
+
+```powershell
+python -X utf8 -B -c "from pathlib import Path; from dataset import load_cases; print(load_cases(Path('evaluation/questions.md')))"
+```
+
+El comando muestra los cinco casos completos; no ejecuta la búsqueda ni calcula métricas. El lector está acotado al Markdown sencillo del archivo actual y selecciona secciones cuyo título empieza por `Q`; no es un validador general de formatos de dataset.
+
+Objetivo de lectura cerrado para el archivo actual. Las comprobaciones de esta sesión son puntuales y las nueve pruebas persistentes anteriores siguen pasando; todavía no hay pruebas persistentes del lector. El siguiente objetivo es guardarlas para proteger los campos leídos, las preguntas multilínea, las referencias múltiples y el caso explícito sin referencias de Q05. La ejecución de Q01–Q05 vendrá después de esas pruebas.
