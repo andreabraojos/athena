@@ -12,3 +12,7 @@ data/athena.log
 # Secretos
 .env
 
+# Artefactos locales generados
+/output/
+/tmp/
+

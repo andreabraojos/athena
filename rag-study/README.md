@@ -6,7 +6,7 @@ El corpus inicial contiene cinco apuntes Markdown y la ingesta mínima está imp
 
 Las cinco preguntas y sus respuestas esperadas están en `evaluation/questions.md`. Q01–Q04 tienen evidencia documental revisada; Q05 está fuera de alcance.
 
-El lector `load_cases` de `dataset.py` ya carga los cinco casos del formato actual con sus identificadores, preguntas y referencias. La lectura se verificó contra la fuente el 1 de diciembre de 2026; sus pruebas persistentes son el siguiente objetivo. El ejecutor completo de evaluación sigue pendiente.
+El lector `load_cases` de `dataset.py` carga los cinco casos del formato actual con sus identificadores, preguntas y referencias. La lectura se verificó contra la fuente el 1 de diciembre de 2026. Sus seis pruebas persistentes se guardaron y verificaron el 2 de diciembre; el ejecutor completo de evaluación sigue pendiente.
 
 La primera fragmentación por secciones está implementada en `chunking.py`. La búsqueda por coincidencia de palabras está implementada en `retrieval.py`. Todavía no hay embeddings ni generación de respuestas, y este módulo no está integrado con Athena.
 
@@ -204,4 +204,29 @@ python -X utf8 -B -c "from pathlib import Path; from dataset import load_cases; 
 
 El comando muestra los cinco casos completos; no ejecuta la búsqueda ni calcula métricas. El lector está acotado al Markdown sencillo del archivo actual y selecciona secciones cuyo título empieza por `Q`; no es un validador general de formatos de dataset.
 
-Objetivo de lectura cerrado para el archivo actual. Las comprobaciones de esta sesión son puntuales y las nueve pruebas persistentes anteriores siguen pasando; todavía no hay pruebas persistentes del lector. El siguiente objetivo es guardarlas para proteger los campos leídos, las preguntas multilínea, las referencias múltiples y el caso explícito sin referencias de Q05. La ejecución de Q01–Q05 vendrá después de esas pruebas.
+Objetivo de lectura cerrado para el archivo actual. Al cerrar el bloque del 1 de diciembre las comprobaciones del lector eran puntuales y las nueve pruebas persistentes anteriores pasaban. Las pruebas del lector se añadieron al día siguiente, como se describe a continuación. La ejecución de Q01–Q05 sigue pendiente.
+
+## Pruebas del lector verificadas el 2 de diciembre de 2026
+
+`test_dataset.py` contiene seis pruebas persistentes del lector:
+
+- Carga los cinco identificadores Q01–Q05 en el orden de la fuente.
+- Conserva el caso completo de Q03, incluida su pregunta multilínea unida con un espacio y sus tres referencias.
+- Conserva Q05 con su pregunta y `reference_ids: []`.
+- Comprueba que cada referencia cargada exista entre los identificadores de fragmentos del corpus.
+- Rechaza con `ValueError` un caso ficticio que no tenga campo de referencias.
+- Rechaza con `ValueError` una lista de referencias vacía que no declare explícitamente `ninguno.`.
+
+Resultado del 2 de diciembre: las quince pruebas de `rag-study` pasan, incluidas las seis del lector y las nueve anteriores. Para reproducirlas desde la carpeta del proyecto Athena, con el entorno activado:
+
+```powershell
+python -X utf8 -B -m unittest discover -s rag-study -p "test_*.py" -v
+```
+
+La salida debe incluir `Ran 15 tests` y `OK`. Para ejecutar solo las seis del lector, usa `-p test_dataset.py` en el mismo comando. Revisar la cantidad y los nombres permite detectar métodos que hayan quedado anidados y no se ejecuten; una prueba también necesita una aserción para comprobar su resultado.
+
+En controles negativos ejecutados solo en memoria, las pruebas detectaron orden inverso, una pregunta truncada, una referencia perdida, una referencia inexistente y la aceptación incorrecta de los dos casos de referencias malformadas. No se modificaron el lector, las preguntas ni las referencias para obtener estos resultados.
+
+Objetivo de pruebas persistentes del lector cerrado para estos casos. Su alcance es el formato actual y los errores de referencias indicados; no constituye una validación general de cualquier dataset ni una medida de calidad de recuperación. Q05 con referencias vacías no demuestra abstención.
+
+Siguiente objetivo: conectar la carga de casos, la búsqueda y la comparación en un ejecutor que conserve resultados por pregunta y trate Q05 por separado. Ese ejecutor aún no existe; no se ha iniciado en este bloque ni se han añadido métricas o embeddings.
