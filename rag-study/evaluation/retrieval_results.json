@@ -1,0 +1,120 @@
+[
+  {
+    "case_id": "Q01",
+    "question": "¿Qué significa que un stack sea LIFO?",
+    "top_results": [
+      {
+        "chunk_id": "stacks_queues.md::0",
+        "score": 5
+      },
+      {
+        "chunk_id": "balanced_parentheses_exercise.md::1",
+        "score": 4
+      },
+      {
+        "chunk_id": "complexity.md::0",
+        "score": 4
+      }
+    ],
+    "comparison": {
+      "found": [
+        "stacks_queues.md::0"
+      ],
+      "missing": []
+    }
+  },
+  {
+    "case_id": "Q02",
+    "question": "¿Cuándo conviene usar una queue frente a un stack?",
+    "top_results": [
+      {
+        "chunk_id": "stacks_queues.md::3",
+        "score": 6
+      },
+      {
+        "chunk_id": "stacks_queues.md::0",
+        "score": 5
+      },
+      {
+        "chunk_id": "balanced_parentheses_exercise.md::1",
+        "score": 4
+      }
+    ],
+    "comparison": {
+      "found": [
+        "stacks_queues.md::3"
+      ],
+      "missing": []
+    }
+  },
+  {
+    "case_id": "Q03",
+    "question": "¿Cuál es la complejidad temporal de acceder por índice a un array y a una linked list?",
+    "top_results": [
+      {
+        "chunk_id": "linked_lists.md::1",
+        "score": 10
+      },
+      {
+        "chunk_id": "stacks_queues.md::4",
+        "score": 10
+      },
+      {
+        "chunk_id": "arrays.md::2",
+        "score": 9
+      }
+    ],
+    "comparison": {
+      "found": [
+        "arrays.md::2"
+      ],
+      "missing": [
+        "arrays.md::1",
+        "linked_lists.md::2"
+      ]
+    }
+  },
+  {
+    "case_id": "Q04",
+    "question": "Para comprobar si los paréntesis de una expresión están balanceados, ¿qué estructura usaría y por qué?",
+    "top_results": [
+      {
+        "chunk_id": "complexity.md::0",
+        "score": 9
+      },
+      {
+        "chunk_id": "balanced_parentheses_exercise.md::0",
+        "score": 7
+      },
+      {
+        "chunk_id": "linked_lists.md::0",
+        "score": 7
+      }
+    ],
+    "comparison": {
+      "found": [],
+      "missing": [
+        "balanced_parentheses_exercise.md::1"
+      ]
+    }
+  },
+  {
+    "case_id": "Q05",
+    "question": "¿Cómo implemento Dijkstra?",
+    "top_results": [
+      {
+        "chunk_id": "arrays.md::0",
+        "score": 0
+      },
+      {
+        "chunk_id": "arrays.md::1",
+        "score": 0
+      },
+      {
+        "chunk_id": "arrays.md::2",
+        "score": 0
+      }
+    ],
+    "comparison": null
+  }
+]

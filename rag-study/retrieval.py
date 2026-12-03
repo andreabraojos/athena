@@ -28,7 +28,6 @@ def score_chunks(
         diccionario = { "chunk_id" : chunk["chunk_id"],
                              "score" : score}
         results.append(diccionario)
-        print(chunk["chunk_id"], score)
     return results
 
 def get_score(result: dict) -> int:
